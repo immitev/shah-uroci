@@ -1,5 +1,5 @@
 const prefix = 'shah:' + self.registration.scope + ':';
-const cacheName = prefix + 'dc75cc95d93161b9';
+const cacheName = prefix + '3db06cd1b4ccef3f';
 const files = ["index.html","manifest.webmanifest","chess.js","icon-192.png","icon-512.png","maskable-512.png","apple-touch-icon.png"];
 
 self.addEventListener('install', event => {
