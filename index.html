@@ -27,6 +27,16 @@ h1,h2{line-height:1.05;margin:0}
 .vbar select,.vbar button{background:#ffffff14;color:#f6efe6;border:1px solid #ffffff33;border-radius:8px;padding:6px 10px;min-height:44px;font-size:16px}
 .vbar select{max-width:100%}
 .vbar option{color:#111}
+.vbar button{display:inline-flex;align-items:center;gap:7px}
+.vbar button:focus-visible,.vbar select:focus-visible{outline:2px solid #f6efe6;outline-offset:2px}
+.vbar button:disabled,.vbar select:disabled{opacity:.45;cursor:default}
+.vbar .sw i{width:32px;height:18px;border-radius:9px;background:#ffffff38;position:relative;transition:background .2s;flex:none}
+.vbar .sw i::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#f6efe6;transition:transform .2s}
+.vbar .sw[aria-checked=true] i{background:#4caf50}
+.vbar .sw[aria-checked=true] i::after{transform:translateX(14px)}
+.vbar .sw[aria-checked=false]{color:#d9cdbf}
+.vsep{width:1px;align-self:stretch;margin:6px 2px;background:#ffffff2e}
+#vinfo{padding:6px 11px}
 .vhelp{padding:4px 16px 16px;font-size:15px;color:#e9dfd3}.vhelp p{margin:8px 0;max-width:62em}.vhelp dl{margin:8px 0;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 16px}.vhelp dt{font-weight:500;color:#fff}.vhelp dd{margin:0}@media(max-width:600px){.vhelp dl{grid-template-columns:minmax(0,1fr)}.vhelp dd{margin-bottom:6px}}
 #vstat{color:#ffb3bd;flex-basis:100%;font-size:14px}
 #vstat:empty{display:none}
@@ -110,6 +120,7 @@ header{background:var(--band);color:#f6efe6}
   #vctl{display:none}
   .vbar.open #vctl{display:flex;gap:6px;flex-basis:100%}
   .vbar:not(.open) .vhelp{display:none}
+  .vsep{display:none}
   .hero{padding:16px 16px 22px;gap:16px}
   .hero p{font-size:15px;margin:8px 0}
   .mini{display:none}
@@ -123,11 +134,11 @@ header{background:var(--band);color:#f6efe6}
 <div class="vbar" id="vbar"><div class="wrap">
   <button id="vtog" type="button" aria-expanded="false" aria-controls="vctl">Глас и звуци <span aria-hidden="true" id="vtogi">▾</span></button>
   <div id="vctl">
-  <label for="vsel">Глас:</label>
-  <select id="vsel"><option value="auto">Автоматично</option></select>
-  <button id="voice" type="button">Изключи гласа</button>
-  <button id="vtest" type="button">Пробвай</button>
-  <button id="sfx" type="button">Звуци: вкл.</button>
+  <button id="voice" class="sw" type="button" role="switch" aria-checked="true"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Глас<i></i></button>
+  <select id="vsel" aria-label="Избор на глас"><option value="auto">Автоматично</option></select>
+  <button id="vtest" type="button" title="Пробвай гласа"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Пробвай</button>
+  <span class="vsep" aria-hidden="true"></span>
+  <button id="sfx" class="sw" type="button" role="switch" aria-checked="true"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.5" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.5" fill="currentColor"/></svg>Звуци<i></i></button>
   <button id="vinfo" type="button" aria-expanded="false" aria-controls="vhelp" aria-label="Как работи гласът" title="Как работи гласът"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7.5" r="1.4" fill="currentColor"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   </div>
   <span id="vstat" role="status"></span>
@@ -151,7 +162,7 @@ header{background:var(--band);color:#f6efe6}
     <div class="wrap hero">
       <div>
         <h1>Шахматни уроци</h1>
-        <p>Уроци по шах от самото начало: как се движат фигурите, правилата, матовете, тактиката, партията и ендшпилът. Всяка задача се решава на дъската, а приложението чете уроците на глас.</p>
+        <p>Шах от нулата: фигурите, матовете, тактиката и ендшпилът. Решаваш задачи на дъската, а уроците се четат на глас.</p>
         <div id="prog">Минати: 0</div>
         <div class="bar"><i id="progbar" style="width:0"></i></div>
         <div class="hbtns">
@@ -1582,7 +1593,7 @@ function voiceUi() {
   sel.value = opts.some(o => o[0] === vpref) ? vpref : 'auto';
   const e = engine();
   $('vnow').textContent = !voiceOn ? 'гласът е изключен' : !e ? 'няма наличен български глас на това устройство' : e.kind === 'claude' ? 'гласът на Claude' : e.v.name;
-  $('voice').textContent = voiceOn ? 'Изключи гласа' : 'Включи гласа';
+  $('voice').setAttribute('aria-checked', voiceOn);
   sel.disabled = !voiceOn; $('vtest').disabled = !voiceOn;
   $('say').classList.toggle('hide', !voiceOn);
   if (!voiceOn) vstat('');
@@ -1901,8 +1912,8 @@ addEventListener('visibilitychange', () => { if (!document.hidden && st.view ===
 $('next').onclick = goNext;
 $('again').onclick = () => loadTask(false);
 $('hint').onclick = showHint;
-$('sfx').onclick = () => { sfxOn = !sfxOn; try { localStorage.setItem(KEY + '-sfx', sfxOn ? '1' : '0'); } catch (e) {} $('sfx').textContent = 'Звуци: ' + (sfxOn ? 'вкл.' : 'изкл.'); if (sfxOn) sfx.good(); };
-$('sfx').textContent = 'Звуци: ' + (sfxOn ? 'вкл.' : 'изкл.');
+$('sfx').onclick = () => { sfxOn = !sfxOn; try { localStorage.setItem(KEY + '-sfx', sfxOn ? '1' : '0'); } catch (e) {} $('sfx').setAttribute('aria-checked', sfxOn); if (sfxOn) sfx.good(); };
+$('sfx').setAttribute('aria-checked', sfxOn);
 $('say').onclick = () => say(($('intro').textContent ? $('intro').textContent + ' ' : '') + task().prompt);
 $('pcancel').onclick = closePromo;
 $('vinfo').onclick = () => { const open = $('vhelp').classList.toggle('hide') === false; $('vinfo').setAttribute('aria-expanded', open); };
