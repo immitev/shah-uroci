@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шахматни уроци</title>
+<meta name="description" content="Научи се да играеш шах с интерактивни уроци и задачи за начинаещи на български език.">
+<meta name="theme-color" content="#3b2a20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Шахматни уроци">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>
+:root{color-scheme:light;--bg:#fbf8f3;--ink:#1f1a16;--soft:#6b6058;--card:#fff;--line:#e6ddd2;--acc:#c8102e;--acct:#b00d27;--okt:#2e7d32;--band:#3b2a20;--lt:#f0d9b5;--dk:#b58863}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1a1613;--ink:#f2ece4;--soft:#b5aaa0;--card:#26201b;--line:#3a322b;--acct:#ff7084;--okt:#6fd174;--band:#120e0b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1a1613;--ink:#f2ece4;--soft:#b5aaa0;--card:#26201b;--line:#3a322b;--acct:#ff7084;--okt:#6fd174;--band:#120e0b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2{line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.vbar{background:var(--band);color:#f6efe6;border-bottom:1px solid #ffffff1a}
+.vbar .wrap{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding-block:8px;font-size:15px}
+.vbar select,.vbar button{background:#ffffff14;color:#f6efe6;border:1px solid #ffffff33;border-radius:8px;padding:6px 10px;min-height:44px;font-size:16px}
+.vbar select{max-width:100%}
+.vbar option{color:#111}
+.vhelp{padding:4px 16px 16px;font-size:15px;color:#e9dfd3}.vhelp p{margin:8px 0;max-width:62em}.vhelp dl{margin:8px 0;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 16px}.vhelp dt{font-weight:500;color:#fff}.vhelp dd{margin:0}@media(max-width:600px){.vhelp dl{grid-template-columns:minmax(0,1fr)}.vhelp dd{margin-bottom:6px}}
+#vstat{color:#ffb3bd;flex-basis:100%;font-size:14px}
+#vstat:empty{display:none}
+header{background:var(--band);color:#f6efe6}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;padding:24px 16px 32px}
+.hero h1{font-size:clamp(32px,6vw,52px);font-weight:700}
+.hero p{color:#d9cdbf;max-width:34em}
+.bar{height:10px;background:#ffffff26;border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.big{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 20px;min-height:48px;font-weight:500;margin-top:14px}
+.mini{max-width:340px;justify-self:end;width:100%}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;padding:28px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:start;color:inherit;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.card:hover{border-color:var(--acc)}
+.card .n{font-size:13px;color:var(--soft)}
+.card h2{font-size:20px;font-weight:700}
+.card p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.st{font-size:14px;font-weight:500;color:var(--acct)}
+.st.done{color:var(--okt)}
+.lvl{padding:28px 16px 0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.lvl h2{font-size:clamp(24px,4vw,32px)}.lvl span{color:var(--soft);font-size:15px}.lvl+.list{padding-top:14px}
+.foot{padding:28px 16px 40px;color:var(--soft);font-size:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ghost{background:none;border:1px solid var(--line);color:inherit;border-radius:8px;padding:8px 14px;min-height:44px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px}
+.top h2{font-size:clamp(22px,4vw,32px);flex:1}
+.dots{display:flex;gap:6px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--acc)}.dots i.ok{background:var(--okt)}
+.play{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding:8px 16px 40px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.intro{color:var(--soft);margin:0}
+.prompt{font-size:20px;font-weight:500;margin:0}
+.fb{min-height:1.6em;margin:0;font-weight:500}
+.fb.bad{color:var(--acct)}.fb.good{color:var(--okt)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns .big{margin:0}
+.board{container-type:inline-size;display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;width:100%;max-width:min(100%,78vh);border-radius:6px;overflow:hidden;box-shadow:0 6px 24px #0004;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.sq{border:0;padding:0;position:relative;display:grid;place-items:center;aspect-ratio:1;background:var(--lt);touch-action:manipulation}
+.sq.d{background:var(--dk)}
+.sq.last{box-shadow:inset 0 0 0 100cqw #f6e05e66}
+.sq.sel{box-shadow:inset 0 0 0 100cqw #4a9eff80}
+.sq.chk{background:radial-gradient(circle,#ff3b3b 0,#ff3b3b88 45%,transparent 75%),var(--lt)}
+.sq.d.chk{background:radial-gradient(circle,#ff3b3b 0,#ff3b3b88 45%,transparent 75%),var(--dk)}
+.sq.hint{box-shadow:inset 0 0 0 max(3px,.9cqw) var(--acc)}
+.side{background:#1f1a16;color:#fff;border-radius:99px;padding:4px 12px;font-size:14px;border:1px solid #fff4}.side:empty{display:none}
+.sq.tg::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#0000002e}
+.sq.tg.cap::after{width:88%;height:88%;background:none;border:max(3px,.9cqw) solid #00000040}
+.pc{width:100%;height:100%;background-size:100% 100%;pointer-events:none}
+.pc.wp{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==")}
+.pc.wb{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==")}
+.pc.wn{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==")}
+.pc.wr{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=")}
+.pc.wq{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=")}
+.pc.wk{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==")}
+.pc.bp{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==")}
+.pc.bb{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+")}
+.pc.bn{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==")}
+.pc.br{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=")}
+.pc.bq{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+")}
+.pc.bk{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4=")}
+.co{position:absolute;font-size:2.4cqw;font-weight:500;line-height:1;pointer-events:none;opacity:.8}
+.co.f{right:3%;bottom:3%}.co.r{left:4%;top:4%}
+.sq .co{color:var(--dk)}.sq.d .co{color:var(--lt)}
+.promo{position:fixed;inset:0;background:#0008;display:none;place-items:center;z-index:9}
+.promo.on{display:grid}
+.promo>div{background:var(--card);border-radius:12px;padding:18px;text-align:center}
+.promo [data-p]{width:68px;height:68px;margin:4px;border:1px solid var(--line);border-radius:10px;background:var(--lt);padding:4px}
+.hide{display:none!important}
+.pc{position:relative;z-index:2}
+#vtog{display:none}
+.revbtn{background:#ffffff14;color:#f6efe6;border:1px solid #ffffff40}
+.hbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.hbtns .big{margin:0}
+#vctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.dots i.miss{background:#e0a100}
+.revnote{font-size:14px;color:#d9cdbf;margin:8px 0 0}
+.from{font-size:14px;color:var(--soft);margin:0}
+.err{padding:40px 16px;font-size:18px}
+@media(max-width:760px){.hero,.play{grid-template-columns:minmax(0,1fr)}.mini{justify-self:center;max-width:240px}.panel{order:-1;padding:14px}.prompt{font-size:18px}.board{max-width:min(100%,62vh);justify-self:center}}
+@media(max-width:640px){
+  .vbar .wrap{padding-block:6px;gap:6px}
+  #vtog{display:inline-block}
+  #vctl{display:none}
+  .vbar.open #vctl{display:flex;gap:6px;flex-basis:100%}
+  .vbar:not(.open) .vhelp{display:none}
+  .hero{padding:16px 16px 22px;gap:16px}
+  .hero p{font-size:15px;margin:8px 0}
+  .mini{display:none}
+  .top{padding:8px 16px;gap:8px}
+  .top .ghost{padding:6px 10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="vbar" id="vbar"><div class="wrap">
+  <button id="vtog" type="button" aria-expanded="false" aria-controls="vctl">Глас и звуци <span aria-hidden="true" id="vtogi">▾</span></button>
+  <div id="vctl">
+  <label for="vsel">Глас:</label>
+  <select id="vsel"><option value="auto">Автоматично</option></select>
+  <button id="voice" type="button">Изключи гласа</button>
+  <button id="vtest" type="button">Пробвай</button>
+  <button id="sfx" type="button">Звуци: вкл.</button>
+  <button id="vinfo" type="button" aria-expanded="false" aria-controls="vhelp" aria-label="Как работи гласът" title="Как работи гласът"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7.5" r="1.4" fill="currentColor"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
+  <span id="vstat" role="status"></span>
+</div>
+<div class="wrap vhelp hide" id="vhelp">
+  <p><b>Сега се използва:</b> <span id="vnow">—</span></p>
+  <p>Приложението чете уроците с български глас от браузъра или устройството. Някои гласове изискват интернет. „Автоматично“ избира най-естествено звучащия глас, който намери. От списъка можеш да избереш и друг. Ако няма никакъв български глас, текстът остава на екрана.</p>
+  <dl>
+    <dt>Microsoft Edge (Windows, Mac, Android)</dt><dd>Тук са най-хубавите гласове: Kalina и Borislav (Online Natural). Нужна е интернет връзка.</dd>
+    <dt>Google Chrome</dt><dd>На Android използва гласа на Google. На компютър използва гласовете на системата. Ако в списъка няма български глас, инсталирай го в системата (виж по-долу) или отвори страницата в Edge.</dd>
+    <dt>Safari (iPhone, iPad, Mac)</dt><dd>Използва гласа на Apple (Daria). Ако го няма, на iPhone или iPad отвори Настройки → Достъпност → Изговорено съдържание → Гласове → Български и го изтегли. Гласът тръгва след първото докосване на страницата.</dd>
+    <dt>Firefox</dt><dd>Използва гласовете на системата.</dd>
+    <dt>Windows</dt><dd>Отвори Настройки → Час и език → Език и регион. Добави български и включи говора (Speech), ако го има.</dd>
+    <dt>Android</dt><dd>Отвори Настройки → Синтез на говор (Text-to-speech). Избери машината на Google и изтегли български.</dd>
+  </dl>
+  <p>След като инсталираш глас, презареди страницата. Полетата се четат по български: „e5“ звучи като „е 5“, а „c4“ като „це 4“.</p>
+</div></div>
+
+<div id="list">
+  <header>
+    <div class="wrap hero">
+      <div>
+        <h1>Шахматни уроци</h1>
+        <p>Вече знаеш как се движат фигурите. Тук учиш следващото: как да спасиш царя, специалните ходове, мат и първите тактически удари. Всяка задача се решава на дъската, а приложението чете уроците на глас.</p>
+        <div id="prog">Минати: 0</div>
+        <div class="bar"><i id="progbar" style="width:0"></i></div>
+        <div class="hbtns">
+          <button class="big" id="cont">Започни</button>
+          <button class="big revbtn hide" id="rev">Преговор</button>
+        </div>
+        <p class="revnote" id="revnote"></p>
+      </div>
+      <div class="mini" id="mini" aria-hidden="true"></div>
+    </div>
+  </header>
+  <div class="wrap">
+    <div id="cards"></div>
+    <div class="foot">
+      <button class="ghost" id="reset">Изчисти прогреса</button>
+      <span id="savenote">Прогресът се пази в този браузър.</span>
+      <span>Фигури: Colin M. L. Burnett, CC BY-SA 3.0.</span>
+    </div>
+  </div>
+</div>
+
+<div id="lesson" class="hide">
+  <div class="wrap top">
+    <button class="ghost" id="back">← Всички уроци</button>
+    <h2 id="ltitle"></h2>
+    <span class="side" id="side"></span>
+    <div class="dots" id="dots" role="img"></div>
+  </div>
+  <div class="wrap play">
+    <div class="board" id="board"></div>
+    <div class="panel">
+      <p class="from hide" id="from"></p>
+      <p class="intro" id="intro"></p>
+      <p class="prompt" id="prompt"></p>
+      <p class="fb" id="fb" aria-live="polite"></p>
+      <div class="btns">
+        <button class="big hide" id="next">Напред</button>
+        <button class="ghost" id="say">Чуй отново</button>
+        <button class="ghost" id="hint">Подсказка</button>
+        <button class="ghost" id="again">Отначало</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="promo" id="promo" role="dialog" aria-modal="true" aria-label="Избор на фигура"><div><p>В коя фигура да се превърне пешката?</p><div id="promobtns"></div><button class="ghost" id="pcancel" type="button">Отказ</button></div></div>
+
+<script src="./chess.js"></script>
+<script>
+/*LESSONS*/
+const LESSONS = [
+ {
+  "id": "coords",
+  "title": "Координати на дъската",
+  "short": "Как се казват полетата: e4, f3, c4.",
+  "intro": "Всяко поле има име. Буквите от a до h са вертикалите — отляво надясно. Цифрите от 1 до 8 са хоризонталите (редовете) — отдолу нагоре, откъм белите. Името на полето е буква и цифра, например e4. Така ще разбираш задачите и подсказките.",
+  "tasks": [
+   {
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "moves": [
+     "e2e4"
+    ],
+    "prompt": "Премести пешката от e2 на e4.",
+    "hint": "Вертикала e е петата отляво. Пешката е на втория ред.",
+    "ok": "Точно така! Пешката е на e4."
+   },
+   {
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+    "moves": [
+     "g1f3"
+    ],
+    "prompt": "Премести коня на f3.",
+    "hint": "Конят от g1 скача на f3 — шестата вертикала, третия ред.",
+    "ok": "Браво! Конят е на f3."
+   },
+   {
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "moves": [
+     "f1c4"
+    ],
+    "prompt": "Премести офицера на c4.",
+    "hint": "Офицерът от f1 отива по диагонала до c4.",
+    "ok": "Отлично! Вече четеш координатите."
+   }
+  ],
+  "level": 1
+ },
+ {
+  "id": "check",
+  "title": "Шах и защита",
+  "short": "Три начина да спасиш царя: бягай, блокирай или вземи.",
+  "intro": "Шах е, когато царят е нападнат. Тогава трябва веднага да го защитиш. Има три начина: да преместиш царя, да блокираш нападението с друга фигура или да вземеш нападащата фигура.",
+  "tasks": [
+   {
+    "fen": "4r2k/8/8/8/8/8/3P1P2/4K3 w - - 0 1",
+    "goal": "any",
+    "prompt": "Черният топ дава шах на твоя цар. Няма с какво да блокираш шаха или да вземеш топа. Премести царя на безопасно поле.",
+    "hint": "Царят може да отиде встрани — на d1 или f1.",
+    "ok": "Точно така! Царят избяга от шаха."
+   },
+   {
+    "fen": "6k1/5ppp/8/8/8/3B4/5PPP/r5K1 w - - 0 1",
+    "prompt": "Топът дава шах по първия ред, а царят няма къде да бяга. Блокирай шаха с офицера.",
+    "hint": "Офицерът на f1 блокира шаха, а там царят го пази.",
+    "ok": "Браво! Офицерът блокира шаха.",
+    "moves": [
+     "d3f1"
+    ],
+    "wrong": {
+     "d3b1": "На b1 топът ще вземе офицера и ще даде мат! Сложи го на f1 — там царят го пази."
+    }
+   },
+   {
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/R3q1K1 w - - 0 1",
+    "moves": [
+     "a1e1"
+    ],
+    "prompt": "Черната дама дава шах. Вземи я!",
+    "hint": "Твоят топ на a1 вижда целия първи ред.",
+    "ok": "Отлично! Взе дамата и спаси царя."
+   }
+  ],
+  "level": 1
+ },
+ {
+  "id": "mate1",
+  "title": "Мат в 1 ход",
+  "short": "Шах, от който няма спасение. Три класически мата.",
+  "intro": "Мат е шах, от който няма спасение: царят не може да избяга, шахът не може да се блокира и нападащата фигура не може да бъде взета. Който даде мат, печели партията.",
+  "tasks": [
+   {
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+    "goal": "mate",
+    "prompt": "Черният цар е затворен зад своите пешки. Дай мат с топа.",
+    "hint": "Последният ред е празен — топът може да стигне до a8.",
+    "ok": "Мат по последния ред! Това е един от най-честите матове."
+   },
+   {
+    "fen": "7k/Q7/6K1/8/8/8/8/8 w - - 0 1",
+    "goal": "mate",
+    "prompt": "Дай мат с дамата. Твоят цар ще ѝ помогне.",
+    "hint": "Дамата е най-опасна до вражеския цар, когато твоят цар я пази — например на g7.",
+    "ok": "Мат! Царят пази дамата, а черният цар няма къде да отиде."
+   },
+   {
+    "fen": "6rk/6pp/8/4N3/8/8/8/6K1 w - - 0 1",
+    "goal": "mate",
+    "prompt": "Черният цар е заобиколен от свои фигури. Дай мат с коня.",
+    "hint": "Потърси поле, от което конят напада h8.",
+    "ok": "Задушен мат! Царят е затворен от собствените си фигури."
+   }
+  ],
+  "level": 1
+ },
+ {
+  "id": "castle",
+  "title": "Рокада",
+  "short": "Специалният ход, с който скриваш царя и включваш топа.",
+  "intro": "Рокадата е специален ход: царят се мести с две полета към топа, а топът прескача царя. Така царят се скрива, а топът влиза в играта. Правила: царят и топът не трябва да са местени, между тях трябва да е празно, а царят не може да е в шах или да минава през нападнато поле.",
+  "tasks": [
+   {
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+    "moves": [
+     "e1g1"
+    ],
+    "prompt": "Направи къса рокада. Премести царя с две полета надясно — на g1.",
+    "hint": "Натисни царя на e1, после полето g1.",
+    "ok": "Чудесно! Царят е на g1, а топът дойде на f1."
+   },
+   {
+    "fen": "r3kbnr/ppp1pppp/2nq4/3p1b2/3P1B2/2NQ4/PPP1PPPP/R3KBNR w KQkq - 6 5",
+    "moves": [
+     "e1c1"
+    ],
+    "prompt": "Сега дълга рокада — към топа на a1. Премести царя на c1.",
+    "hint": "Натисни царя на e1, после полето c1.",
+    "ok": "Браво! При дългата рокада топът отива на d1."
+   },
+   {
+    "fen": "r3k2r/pppq1ppp/2n2n2/8/2b5/2N2N2/PPPQ1PPP/R3K2R w KQkq - 0 1",
+    "moves": [
+     "e1c1"
+    ],
+    "prompt": "Черният офицер на c4 напада полето f1, затова къса рокада не е позволена. Скрий царя с дълга рокада.",
+    "hint": "Премести царя на c1.",
+    "ok": "Правилно! Царят не може да минава през нападнато поле, но дългата рокада е позволена."
+   }
+  ],
+  "level": 1
+ },
+ {
+  "id": "enpassant",
+  "title": "Ан пасан",
+  "short": "Как пешка взема пешка, която я подмина с ход от две полета.",
+  "intro": "Ан пасан означава „на минаване“. Ако черна пешка се придвижи с две полета и застане точно до твоята пешка, можеш да я вземеш така, сякаш е минала само едно поле. Това е позволено само веднага, на следващия ход.",
+  "tasks": [
+   {
+    "fen": "rnbqkbnr/ppp1p1pp/8/3pPp2/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3",
+    "moves": [
+     "e5d6"
+    ],
+    "prompt": "Черните току-що преместиха пешката от d7 на d5 — точно до твоята пешка на e5. Вземи я ан пасан: премести пешката си на d6.",
+    "hint": "Пешката от e5 отива по диагонал на d6, а черната пешка на d5 изчезва.",
+    "ok": "Точно така! Това е ан пасан."
+   },
+   {
+    "fen": "rnbqkbnr/ppppp1p1/7p/5pP1/8/8/PPPPPP1P/RNBQKBNR w KQkq f6 0 3",
+    "moves": [
+     "g5f6"
+    ],
+    "prompt": "Черната пешка току-що дойде от f7 на f5. Вземи я ан пасан.",
+    "hint": "Пешката от g5 отива на f6.",
+    "ok": "Браво! Пешката на f5 е взета.",
+    "wrong": {
+     "g5h6": "Това е обикновено вземане. Опитай ан пасан — с пешката на f5."
+    }
+   }
+  ],
+  "level": 1
+ },
+ {
+  "id": "promo",
+  "title": "Превръщане на пешка",
+  "short": "Пешка стига последния ред и става дама — или нещо друго.",
+  "intro": "Когато пешка стигне последния ред, тя се превръща в друга фигура — най-често в дама, защото е най-силна. Можеш да избереш и топ, офицер или кон.",
+  "tasks": [
+   {
+    "fen": "8/P6k/8/8/8/8/8/K7 w - - 0 1",
+    "moves": [
+     "a7a8q"
+    ],
+    "prompt": "Придвижи пешката до последния ред и я превърни в дама.",
+    "hint": "Премести пешката на a8 и избери дама.",
+    "ok": "Чудесно! Вече имаш нова дама.",
+    "wrong": {
+     "a7a8r": "Може и така, но дамата е по-силна. Избери дама.",
+     "a7a8b": "Може и така, но дамата е по-силна. Избери дама.",
+     "a7a8n": "Може и така, но дамата е по-силна. Избери дама."
+    }
+   },
+   {
+    "fen": "6k1/1P3ppp/8/8/8/8/6PP/6K1 w - - 0 1",
+    "goal": "mate",
+    "prompt": "Превърни пешката така, че веднага да дадеш мат!",
+    "hint": "Нова дама или топ на b8 дават шах по последния ред, а царят е затворен от своите пешки.",
+    "ok": "Мат! Новата фигура реши партията."
+   },
+   {
+    "fen": "8/4P1k1/3q4/8/8/8/8/7K w - - 0 1",
+    "moves": [
+     "e7e8n"
+    ],
+    "prompt": "Тук дамата не е най-добрият избор! Превърни пешката в кон, който напада едновременно царя и дамата.",
+    "hint": "Конят на e8 напада g7 и d6.",
+    "ok": "Отлично! Царят трябва да се махне и конят взема дамата.",
+    "wrong": {
+     "e7e8q": "Дамата е силна, но тук конят печели черната дама веднага. Опитай с кон."
+    }
+   }
+  ],
+  "level": 1
+ },
+ {
+  "id": "patterns",
+  "title": "Класически матове",
+  "short": "Дама с офицер, топ с кон — модели, които се повтарят.",
+  "intro": "Много матове се повтарят отново и отново. Ако ги познаваш, ще ги виждаш в собствените си партии. Две фигури, които си помагат, често са по-силни от една много силна.",
+  "tasks": [
+   {
+    "fen": "5rk1/5ppp/8/7Q/8/3B4/5PPP/6K1 w - - 0 1",
+    "goal": "mate",
+    "prompt": "Дамата и офицерът се целят в едно и също поле. Дай мат.",
+    "hint": "Офицерът на d3 вижда h7. Дамата може да вземе там.",
+    "ok": "Мат! Офицерът пази дамата на h7, а царят е затворен."
+   },
+   {
+    "fen": "7k/8/5N2/8/8/8/8/6KR w - - 0 1",
+    "goal": "mate",
+    "prompt": "Топът и конят работят заедно. Дай мат.",
+    "hint": "Конят пази h7 и g8. Топът може да дойде на h7.",
+    "ok": "Мат! Това се нарича „арабски мат“."
+   }
+  ],
+  "level": 2
+ },
+ {
+  "id": "rookmate",
+  "title": "Мат с топ",
+  "short": "Как цар и топ матират самотен цар.",
+  "intro": "С цар и топ можеш да дадеш мат, но само на края на дъската. Твоят цар застава срещу вражеския, а топът дава шах отстрани.",
+  "tasks": [
+   {
+    "fen": "7k/8/6K1/8/8/8/8/R7 w - - 0 1",
+    "goal": "mate",
+    "prompt": "Черният цар е на края на дъската. Дай мат с топа.",
+    "hint": "Топът може да даде шах по последния ред.",
+    "ok": "Мат! Твоят цар пази полетата отпред, а топът — целия ред."
+   },
+   {
+    "fen": "8/8/8/k1K5/8/8/8/7R w - - 0 1",
+    "goal": "mate",
+    "prompt": "Царете стоят един срещу друг. Дай мат с топа.",
+    "hint": "Шах по вертикала a — от a1.",
+    "ok": "Мат! Царят ти пази полетата b4, b5 и b6."
+   }
+  ],
+  "level": 2
+ },
+ {
+  "id": "qmate",
+  "title": "Мат с дама",
+  "short": "Дамата и царят заедно — най-бързата победа.",
+  "intro": "Дама и цар срещу самотен цар печелят лесно. Избутай вражеския цар към края на дъската, доведи своя цар близо и дай мат. Внимавай за пат!",
+  "tasks": [
+   {
+    "fen": "k7/8/1K6/8/8/8/8/7Q w - - 0 1",
+    "goal": "mate",
+    "prompt": "Дай мат с дамата.",
+    "hint": "Има два начина: шах по последния ред или дамата до царя, пазена от твоя цар.",
+    "ok": "Мат! Царят ти пази полетата около черния цар."
+   },
+   {
+    "fen": "4k3/8/4K3/8/8/8/8/7Q w - - 0 1",
+    "goal": "mate",
+    "prompt": "Царете са един срещу друг. Дай мат.",
+    "hint": "Шах по последния ред — дамата на h8 или a8.",
+    "ok": "Мат! Белият цар пази полетата на седмия ред."
+   },
+   {
+    "fen": "7k/8/5K2/8/8/8/8/Q7 w - - 0 1",
+    "goal": "mate2",
+    "prompt": "Мат в 2 хода. Първо затвори царя, но не давай пат!",
+    "hint": "Дамата на a7 затваря седмия ред. После следва мат.",
+    "ok": "Мат! Отличен ендшпил!"
+   }
+  ],
+  "level": 2
+ },
+ {
+  "id": "stalemate",
+  "title": "Мат или пат?",
+  "short": "Как да не изпуснеш победата с пат.",
+  "intro": "Пат е, когато играчът на ход няма нито един позволен ход, но царят му не е в шах. Тогава партията е реми — никой не печели. Когато имаш голямо предимство, внимавай да не дадеш пат!",
+  "tasks": [
+   {
+    "fen": "k7/3Q4/1K6/8/8/8/8/8 w - - 0 1",
+    "goal": "mate",
+    "prompt": "Дай мат, но внимавай да не дадеш пат.",
+    "hint": "Дамата трябва да даде шах. Опитай по последния ред.",
+    "ok": "Мат! Царят е в шах и няма ходове.",
+    "wrong": {
+     "d7c7": "Пат! Черният цар няма ходове, но не е в шах. Това е реми — опитай пак."
+    }
+   },
+   {
+    "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+    "goal": "mate",
+    "prompt": "Само един ход дава мат. Намери го — и не давай пат!",
+    "hint": "Дамата трябва да застане до царя, пазена от твоя цар.",
+    "ok": "Точно! Дамата на g7 е пазена от царя."
+   },
+   {
+    "fen": "3Q4/8/8/8/8/6pk/5q2/7K w - - 0 1",
+    "moves": [
+     "d8h4"
+    ],
+    "prompt": "Сега ти губиш — черните ще дадат мат. Но твоят цар няма ходове… Спаси се с пат!",
+    "hint": "Дай шах, при който черният цар е длъжен да вземе дамата ти. Тогава белите няма да имат ходове.",
+    "ok": "Пат! Губеща позиция стана реми."
+   }
+  ],
+  "level": 2
+ },
+ {
+  "id": "ladder",
+  "title": "Мат с два топа",
+  "short": "„Стълбичката“: топовете бутат царя към ръба.",
+  "intro": "Два топа матират сами, без помощта на царя. Единият топ затваря един ред, а другият дава шах на следващия. Така царят се бута ред по ред към края — като по стълбичка.",
+  "tasks": [
+   {
+    "fen": "3k4/R7/8/8/8/8/8/6KR w - - 0 1",
+    "goal": "mate",
+    "prompt": "Топът на a7 затваря седмия ред. Дай мат с другия топ.",
+    "hint": "Топът от h1 може да стигне до h8.",
+    "ok": "Мат! Единият топ пази седмия ред, другият дава шах на осмия."
+   },
+   {
+    "fen": "8/4k3/R7/8/8/8/8/6KR w - - 0 1",
+    "goal": "mate2",
+    "prompt": "Мат в 2 хода. Бутни царя още един ред назад.",
+    "hint": "Дай шах с топа на h7. После другият топ дава мат на осмия ред.",
+    "ok": "Мат! Това е стълбичката."
+   }
+  ],
+  "level": 2
+ },
+ {
+  "id": "mate2",
+  "title": "Мат в 2 хода",
+  "short": "Жертва, отговор на противника и решаващ удар.",
+  "intro": "Понякога за мат трябва да пожертваш фигура. Мислиш два хода напред: твоят ход, отговорът на противника и решаващият удар.",
+  "tasks": [
+   {
+    "fen": "2r3k1/5ppp/8/8/3Q4/8/5PPP/3R2K1 w - - 0 1",
+    "line": [
+     "d4d8",
+     "c8d8",
+     "d1d8"
+    ],
+    "prompt": "Мат в 2 хода. Започни с жертва на дамата!",
+    "hint": "Дамата на d8 дава шах. Черният топ трябва да я вземе, а после топът ти дава мат.",
+    "ok": "Мат! Жертвата отвори пътя на топа."
+   },
+   {
+    "fen": "2r3k1/5ppp/8/8/8/8/3R1PPP/3R2K1 w - - 0 1",
+    "line": [
+     "d2d8",
+     "c8d8",
+     "d1d8"
+    ],
+    "prompt": "Пак мат в 2 хода — този път с два топа.",
+    "hint": "Първият топ дава шах на d8, вторият довършва.",
+    "ok": "Мат! Двата топа на една вертикала са страшна сила."
+   }
+  ],
+  "level": 2
+ },
+ {
+  "id": "mate2b",
+  "title": "Още мат в 2 хода",
+  "short": "Задушен мат, дама с пешка и матът от „Опера партията“.",
+  "intro": "Още две красиви комбинации. Търси шахове и вземания, които оставят противника без избор. Приема се всеки първи ход, след който матът не може да бъде спрян.",
+  "tasks": [
+   {
+    "fen": "r6k/6pp/7N/8/8/1Q6/6PP/6K1 w - - 0 1",
+    "goal": "mate2",
+    "prompt": "Мат в 2 хода. Жертвай дамата и дай задушен мат с коня!",
+    "hint": "Дамата дава шах на g8. Царят не може да я вземе — пази я конят. Топът трябва да я вземе.",
+    "ok": "Задушен мат! Царят е затворен от собствения си топ и пешки."
+   },
+   {
+    "fen": "6k1/5p1p/4bPp1/8/8/7Q/6PP/6K1 w - - 0 1",
+    "goal": "mate2",
+    "prompt": "Мат в 2 хода. Пешката на f6 е силен помощник на дамата.",
+    "hint": "Доведи дамата до h6. После мат на g7 — пешката пази дамата.",
+    "ok": "Мат! Пешката на f6 пази дамата на g7."
+   },
+   {
+    "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 1",
+    "goal": "mate2",
+    "prompt": "Мат в 2 хода — като в известната „Опера партия“ на Морфи. Жертвай дамата!",
+    "hint": "Дамата дава шах на b8. Конят трябва да я вземе и вертикалата d се отваря за топа.",
+    "ok": "Мат! Топът и офицерът матират заедно."
+   }
+  ],
+  "level": 2
+ },
+ {
+  "id": "capture",
+  "title": "Незащитена фигура",
+  "short": "Стойност на фигурите и как да не губиш материал.",
+  "intro": "Всяка фигура има стойност: пешка — 1, кон и офицер — по 3, топ — 5, дама — 9. Преди да вземеш, провери дали фигурата е защитена. Незащитената фигура е истински подарък.",
+  "tasks": [
+   {
+    "fen": "r1bqkbnr/pppp1ppp/8/4n3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 1",
+    "moves": [
+     "f3e5"
+    ],
+    "prompt": "Черният кон на e5 не е защитен. Вземи го.",
+    "hint": "Твоят кон на f3 напада e5.",
+    "ok": "Браво! Спечели кон — три точки."
+   },
+   {
+    "fen": "rn1qkbnr/ppp2ppp/4p3/3p4/6b1/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 1",
+    "moves": [
+     "d1g4"
+    ],
+    "prompt": "Можеш да вземеш пешката на d5 или офицера на g4. Едното е защитено, другото — не. Вземи незащитената фигура.",
+    "hint": "Твоята дама вижда g4 по диагонала.",
+    "ok": "Отлично! Офицерът не беше защитен.",
+    "wrong": {
+     "c3d5": "Пешката на d5 е защитена от пешката на e6. Ще загубиш коня си!"
+    }
+   }
+  ],
+  "level": 3
+ },
+ {
+  "id": "trade",
+  "title": "Изгодна размяна",
+  "short": "Кога си струва да вземеш защитена фигура.",
+  "intro": "Понякога е добре да вземеш дори защитена фигура — ако тя струва повече от твоята. Кон за топ печели две точки. Но дама за кон губи шест! Винаги сравнявай: какво вземаш и какво можеш да загубиш.",
+  "tasks": [
+   {
+    "fen": "5k2/4r3/2N5/8/8/8/5PPP/6K1 w - - 0 1",
+    "moves": [
+     "c6e7"
+    ],
+    "prompt": "Топът на e7 е защитен от царя. Но топът струва 5, а конят — 3. Вземи го!",
+    "hint": "Конят от c6 напада e7.",
+    "ok": "Браво! Даде кон за топ — спечели две точки."
+   },
+   {
+    "fen": "rnbqkb1r/pppp1ppp/4p3/3n4/4P3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 1",
+    "moves": [
+     "e4d5"
+    ],
+    "prompt": "Черният кон на d5 е защитен от пешка. Три твои фигури могат да го вземат. Коя е най-изгодна?",
+    "hint": "Вземи с най-евтината фигура.",
+    "ok": "Точно така! Пешка за кон — печелиш две точки.",
+    "wrong": {
+     "c3d5": "Това е равна размяна — кон за кон. С пешката печелиш повече.",
+     "d1d5": "Пешката на e6 ще вземе дамата ти — губиш 9 точки за 3!"
+    }
+   }
+  ],
+  "level": 3
+ },
+ {
+  "id": "threats",
+  "title": "Внимавай за заплахи",
+  "short": "Преди всеки ход питай: какво иска противникът?",
+  "intro": "Преди всеки ход се запитай: какво заплашва противникът? Ако може да ти даде мат, първо се защити. Една пешка пред царя, изместена напред, често го спасява — това е „прозорче“ за царя.",
+  "tasks": [
+   {
+    "fen": "3r2k1/5ppp/8/8/8/8/5PPP/6K1 w - - 0 1",
+    "goal": "safe",
+    "prompt": "Черният топ заплашва мат на d1. Направи ход, след който няма да има мат.",
+    "hint": "Отвори „прозорче“ за царя — премести една пешка пред него, например h2 на h3.",
+    "ok": "Точно така! Сега царят има къде да избяга."
+   },
+   {
+    "fen": "r1b2rk1/ppp2ppp/2nb4/8/7q/2N5/PPPP1PPP/R1BQ1RK1 w - - 0 1",
+    "goal": "safe",
+    "prompt": "Черните заплашват мат с дамата. Къде? Защити се!",
+    "hint": "Дамата и офицерът се целят в h2. Защити полето или затвори пътя.",
+    "ok": "Браво! Видя заплахата навреме.",
+    "wrong": {
+     "f2f3": "Така черните вземат пешката на h2 с шах и царят ти остава гол. Защити h2 с g2-g3 или h2-h3.",
+     "f2f4": "Така черните вземат пешката на h2 с шах и царят ти остава гол. Защити h2 с g2-g3 или h2-h3.",
+     "f1e1": "Така черните вземат пешката на h2 с шах и царят ти остава гол. Защити h2 с g2-g3 или h2-h3."
+    }
+   }
+  ],
+  "level": 3
+ },
+ {
+  "id": "fork",
+  "title": "Вилица",
+  "short": "Една фигура напада две наведнъж.",
+  "intro": "Вилица е, когато една фигура напада две вражески фигури едновременно. Противникът може да спаси само едната. Конят е майстор на вилиците, но и пешката може.",
+  "tasks": [
+   {
+    "fen": "3q3k/6pp/8/4N3/8/8/6PP/6K1 w - - 0 1",
+    "moves": [
+     "e5f7"
+    ],
+    "prompt": "Намери ход с коня, който напада едновременно царя и дамата.",
+    "hint": "Потърси поле, от което конят напада h8 и d8.",
+    "ok": "Вилица! След като царят се премести, вземаш дамата."
+   },
+   {
+    "fen": "6k1/5ppp/2n1n3/8/3P4/8/5PPP/6K1 w - - 0 1",
+    "moves": [
+     "d4d5"
+    ],
+    "prompt": "И пешката може да прави вилица. Нападни двата коня едновременно.",
+    "hint": "Придвижи пешката от d4 напред.",
+    "ok": "Браво! Единият кон ще падне."
+   },
+   {
+    "fen": "4k3/8/8/8/7r/8/8/3QK3 w - - 0 1",
+    "moves": [
+     "d1a4",
+     "d1h5"
+    ],
+    "prompt": "Дамата също прави вилици. Дай шах така, че едновременно да нападнеш черния топ.",
+    "hint": "Шах от a4 или от h5 — и двете полета виждат топа на h4.",
+    "ok": "Вилица с дама! След като царят се спаси, вземаш топа."
+   }
+  ],
+  "level": 3
+ },
+ {
+  "id": "pin",
+  "title": "Свързване и шиш",
+  "short": "Фигура, която не може да мърда, и удар през царя.",
+  "intro": "Свързване е, когато фигура не може да се помръдне, защото зад нея стои по-ценна фигура — например царят. Шиш е обратното: нападаш ценна фигура, тя се маха и ти вземаш фигурата зад нея.",
+  "tasks": [
+   {
+    "fen": "4k3/pp3ppp/2n5/1B6/3P4/8/5PPP/6K1 w - - 0 1",
+    "moves": [
+     "d4d5"
+    ],
+    "prompt": "Черният кон на c6 е свързан от твоя офицер: зад него е царят и конят не може да се мести. Нападни го с пешка.",
+    "hint": "Пешката от d4 може да нападне c6.",
+    "ok": "Браво! Конят не може да избяга и ще бъде взет."
+   },
+   {
+    "fen": "8/5q2/4k3/8/8/8/4B3/6K1 w - - 0 1",
+    "moves": [
+     "e2c4"
+    ],
+    "prompt": "Дай шах с офицера така, че зад царя да остане черната дама.",
+    "hint": "Царят на e6 и дамата на f7 са на един диагонал. Офицерът може да дойде на c4.",
+    "ok": "Шиш! Царят трябва да се махне и ти вземаш дамата."
+   }
+  ],
+  "level": 3
+ },
+ {
+  "id": "discovered",
+  "title": "Открит и двоен шах",
+  "short": "Една фигура се отмества — друга дава шах.",
+  "intro": "Открит шах е, когато преместиш фигура и така отвориш пътя на друга, която дава шах. Фигурата, която се мести, може да вземе нещо по пътя. Ако и тя дава шах, това е двоен шах — от него се спасяваш само с ход на царя.",
+  "tasks": [
+   {
+    "fen": "4k3/1q3ppp/8/8/4B3/8/5PPP/4R1K1 w - - 0 1",
+    "moves": [
+     "e4b7"
+    ],
+    "prompt": "Офицерът на e4 закрива топа. Премести го така, че да вземе нещо ценно — и топът ще даде шах.",
+    "hint": "Офицерът може да вземе черната дама на b7.",
+    "ok": "Открит шах! Взе дамата, а черните трябва да спасяват царя."
+   },
+   {
+    "fen": "3qkb2/3p1pp1/8/8/4N3/8/5PPP/4R1K1 w - - 0 1",
+    "goal": "mate",
+    "prompt": "Премести коня така, че да дава шах — заедно с топа. Двоен шах и мат!",
+    "hint": "Конят може да отиде на d6 или f6 — и от двете полета напада e8.",
+    "ok": "Двоен шах и мат! Царят няма къде да отиде."
+   }
+  ],
+  "level": 3
+ },
+ {
+  "id": "removedef",
+  "title": "Махни защитника",
+  "short": "Вземи фигурата, която пази — и спечели другата.",
+  "intro": "Ако една фигура е защитена само веднъж, вземи защитника. Тогава фигурата остава беззащитна. Понякога защитникът пази дори от мат.",
+  "tasks": [
+   {
+    "fen": "6k1/1p3ppp/2n5/1B6/3b4/8/5PPP/3R2K1 w - - 0 1",
+    "line": [
+     "b5c6",
+     "b7c6",
+     "d1d4"
+    ],
+    "prompt": "Черният офицер на d4 е защитен само от коня на c6. Първо махни защитника.",
+    "hint": "Твоят офицер на b5 може да вземе коня.",
+    "ok": "Браво! Махна защитника и спечели офицера.",
+    "wrong": {
+     "d1d4": "Конят на c6 пази офицера — ще загубиш топа. Първо махни защитника!"
+    }
+   },
+   {
+    "fen": "5rk1/5ppp/5n2/6B1/7Q/3B4/5PPP/6K1 w - - 0 1",
+    "line": [
+     "g5f6",
+     "g7f6",
+     "h4h7"
+    ],
+    "prompt": "Конят на f6 пази полето h7 от мат. Махни го!",
+    "hint": "Твоят офицер на g5 може да вземе коня.",
+    "ok": "Мат! Без защитника полето h7 остана беззащитно.",
+    "wrong": {
+     "h4h7": "Конят на f6 пази h7 и ще вземе дамата ти. Първо махни защитника!"
+    }
+   }
+  ],
+  "level": 3
+ },
+ {
+  "id": "deflection",
+  "title": "Отклоняване и междинен ход",
+  "short": "Отклони защитника. Дай шах, преди да вземеш.",
+  "intro": "Отклоняване е, когато принудиш защитаваща фигура да напусне поста си — например с шах, който тя трябва да вземе. Междинен ход е силен ход, който правиш преди очакваното вземане — обикновено шах.",
+  "tasks": [
+   {
+    "fen": "3r2k1/5ppp/8/8/3q4/7P/5PP1/3QR1K1 w - - 0 1",
+    "line": [
+     "e1e8",
+     "d8e8",
+     "d1d4"
+    ],
+    "prompt": "Черната дама на d4 е защитена само от топа на d8. Отклони топа!",
+    "hint": "Дай шах с топа на e8. Черният топ трябва да го вземе.",
+    "ok": "Отклоняване! Топът напусна d8 и дамата остана беззащитна.",
+    "wrong": {
+     "d1d4": "Това е равна размяна — топът на d8 пази дамата. Първо го отклони!"
+    }
+   },
+   {
+    "fen": "3r2k1/5ppp/8/2q5/2Q5/8/5PPP/3R2K1 w - - 0 1",
+    "line": [
+     "d1d8",
+     "c5f8",
+     "d8f8"
+    ],
+    "prompt": "Дамите се нападат. Но внимавай: ако вземеш веднага, черните имат мат! Намери междинен ход.",
+    "hint": "Първо дай шах с топа — вземи топа на d8.",
+    "ok": "Междинен ход! Спечели цяла дама.",
+    "wrong": {
+     "c4c5": "Черният топ взема на d1 — мат! Първо дай шах."
+    }
+   }
+  ],
+  "level": 3
+ },
+ {
+  "id": "mix",
+  "title": "Тактически микс",
+  "short": "Вилица, шиш и свързване — разпознай удара сам.",
+  "intro": "Тук не ти казваме кой е ударът. Огледай дъската: има ли шах, вилица, шиш или свързване? Първо търси шахове и нападения срещу най-ценните фигури.",
+  "tasks": [
+   {
+    "fen": "r3k3/8/8/1N6/8/8/5PPP/6K1 w - - 0 1",
+    "moves": [
+     "b5c7"
+    ],
+    "prompt": "Спечели материал с коня.",
+    "hint": "Потърси поле, от което конят напада и царя на e8, и топа на a8.",
+    "ok": "Вилица! Царят се спасява, а ти вземаш топа."
+   },
+   {
+    "fen": "3q4/8/8/3k4/8/8/2K5/7R w - - 0 1",
+    "moves": [
+     "h1d1"
+    ],
+    "prompt": "Черният цар и дамата са на една вертикала. Използвай топа.",
+    "hint": "Дай шах с топа по вертикала d. Твоят цар пази полето d1.",
+    "ok": "Шиш! Царят трябва да се отмести и топът взема дамата."
+   },
+   {
+    "fen": "4k3/3q4/8/8/P7/8/4BPPP/6K1 w - - 0 1",
+    "moves": [
+     "e2b5"
+    ],
+    "prompt": "Черната дама стои пред царя. Свържи я!",
+    "hint": "Офицерът може да застане на b5 — там го пази пешката на a4.",
+    "ok": "Свързване! Дамата не може да мръдне, без да остави царя в шах."
+   }
+  ],
+  "level": 3
+ },
+ {
+  "id": "opening",
+  "title": "Как да започнеш партия",
+  "short": "Център, развитие на фигурите и рокада.",
+  "intro": "Три златни правила в началото: заеми центъра с пешки, изведи конете и офицерите и скрий царя с рокада. Не мести една и съща фигура много пъти и не изкарвай дамата твърде рано.",
+  "tasks": [
+   {
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "moves": [
+     "e2e4",
+     "d2d4"
+    ],
+    "prompt": "Започни партията с пешка към центъра.",
+    "hint": "Пешка от e2 на e4 или от d2 на d4.",
+    "ok": "Добро начало! Пешката заема центъра и отваря път на фигурите."
+   },
+   {
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+    "moves": [
+     "g1f3",
+     "b1c3"
+    ],
+    "prompt": "Изведи кон към центъра!",
+    "hint": "Конят от g1 на f3 напада пешката на e5. Става и конят от b1 на c3.",
+    "ok": "Точно така! Конят е изведен и пази центъра.",
+    "wrong": {
+     "d1h5": "Дамата излиза твърде рано — лесно ще бъде нападната. Изведи кон.",
+     "d1f3": "Дамата излиза твърде рано и заема мястото на коня. Изведи кон."
+    }
+   },
+   {
+    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+    "moves": [
+     "e1g1"
+    ],
+    "prompt": "Конят и офицерът са изведени. Сега скрий царя.",
+    "hint": "Направи къса рокада — царят отива на g1.",
+    "ok": "Отлично! Царят е в безопасност, а топът влиза в играта."
+   }
+  ],
+  "level": 4
+ },
+ {
+  "id": "traps",
+  "title": "Капани в дебюта",
+  "short": "Детският мат, мат на глупака и как да се пазиш.",
+  "intro": "В началото на партията има известни капани. Най-слабото място в началото е пешката пред царя — f7 за черните и f2 за белите. Научи капаните, за да не попадаш в тях.",
+  "tasks": [
+   {
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+    "goal": "mate",
+    "prompt": "Черните изиграха кон на f6, без да видят опасността. Дай мат!",
+    "hint": "Дамата и офицерът се целят в f7.",
+    "ok": "Детски мат! Пешката на f7 беше пазена само от царя."
+   },
+   {
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+    "goal": "safe",
+    "prompt": "Сега ти играеш с черните. Белите заплашват детски мат на f7. Защити се!",
+    "hint": "Пешка на g6 гони дамата, а дама на e7 пази f7.",
+    "ok": "Отлично! Детският мат е спрян.",
+    "wrong": {
+     "e8e7": "Царят не бива да излиза напред — губиш рокадата и е в опасност. Защити f7 с фигура или пешка.",
+     "d8g5": "Дамата ти ще бъде взета от бялата дама на h5!",
+     "d8h4": "Дамата ти ще бъде взета от бялата дама на h5!"
+    }
+   },
+   {
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq g3 0 2",
+    "goal": "mate",
+    "prompt": "Ти си с черните. Белите отслабиха царя си с два лоши хода. Дай мат!",
+    "hint": "Диагоналът от h4 до e1 е отворен.",
+    "ok": "Мат на глупака — най-бързият мат в шаха, само в 2 хода!"
+   }
+  ],
+  "level": 4
+ },
+ {
+  "id": "pawns",
+  "title": "Пешечни ендшпили",
+  "short": "Надбягване, правилото на квадрата и пробив.",
+  "intro": "Когато фигурите са разменени, пешките стават най-важни — всяка може да стане дама. Правилото на квадрата: начертай квадрат от пешката до последния ред. Ако вражеският цар може да влезе в него, ще хване пешката. Ако не — пешката става дама.",
+  "tasks": [
+   {
+    "fen": "8/8/8/1P4k1/8/8/8/7K w - - 0 1",
+    "moves": [
+     "b5b6"
+    ],
+    "prompt": "Черният цар е извън квадрата на пешката. Как печелиш?",
+    "hint": "Не губи време с царя — бутай пешката.",
+    "ok": "Точно така! Царят не може да стигне пешката — тя ще стане дама.",
+    "wrong": {
+     "h1g2": "Така също печелиш, но по-бързо е да бутнеш пешката — черният цар е извън квадрата.",
+     "h1h2": "Така също печелиш, но по-бързо е да бутнеш пешката — черният цар е извън квадрата.",
+     "h1g1": "Така също печелиш, но по-бързо е да бутнеш пешката — черният цар е извън квадрата."
+    }
+   },
+   {
+    "fen": "8/8/8/5k2/P7/8/8/7K b - - 0 1",
+    "moves": [
+     "f5e4",
+     "f5e5",
+     "f5e6"
+    ],
+    "prompt": "Ти си с черните. Бялата пешка тича към a8. Влез с царя в квадрата ѝ, за да я хванеш.",
+    "hint": "Квадратът е от a4 до e8. Премести царя на вертикала e.",
+    "ok": "Браво! Царят е в квадрата и ще хване пешката."
+   },
+   {
+    "fen": "8/ppp5/8/PPP5/8/8/8/k6K w - - 0 1",
+    "prompt": "Три срещу три пешки, а царете са далеч. Има пробив, с който една пешка става дама! Започни с жертва.",
+    "hint": "Първо b5 на b6. След като черните вземат, жертвай още една пешка.",
+    "ok": "Пробив! Пешката на c5 вече не може да бъде спряна.",
+    "wrong": {
+     "a5a6": "Черните вземат с пешката от b7 и спират пешките. Опитай със средната пешка.",
+     "c5c6": "Черните вземат с пешката от b7 и спират пешките. Опитай със средната пешка."
+    },
+    "line": [
+     "b5b6",
+     "c7b6",
+     "a5a6"
+    ]
+   }
+  ],
+  "level": 5
+ },
+ {
+  "id": "opposition",
+  "title": "Опозиция",
+  "short": "Царете един срещу друг: кой отстъпва, губи.",
+  "intro": "В ендшпила с цар и пешка срещу цар най-важно е царете да застанат един срещу друг с едно празно поле между тях. Това е опозиция. Който трябва да направи ход, отстъпва. Царят пред пешката е по-силен от пешката пред царя.",
+  "tasks": [
+   {
+    "fen": "8/4k3/8/3K4/4P3/8/8/8 w - - 0 1",
+    "moves": [
+     "d5e5"
+    ],
+    "prompt": "Заеми опозиция: застани с царя точно срещу черния цар.",
+    "hint": "Царят отива пред пешката, на e5 — срещу царя на e7.",
+    "ok": "Опозиция! Черният цар трябва да отстъпи и белият цар ще поведе пешката.",
+    "wrong": {
+     "e4e5": "Рано е за пешката — черният цар ще застане пред нея и ще е реми."
+    }
+   },
+   {
+    "fen": "5k2/8/8/4K3/4P3/8/8/8 w - - 0 1",
+    "moves": [
+     "e5d6",
+     "e5e6",
+     "e5f6"
+    ],
+    "prompt": "Ако царят ти стигне шестия ред пред пешката, печелиш винаги. Заеми такова „ключово поле“.",
+    "hint": "Ключовите полета за пешката на e4 са d6, e6 и f6.",
+    "ok": "Браво! От ключово поле пешката става дама, каквото и да прави черният цар.",
+    "wrong": {
+     "e5d5": "Така също печелиш, но по-сигурно е да стигнеш ключово поле на шестия ред."
+    }
+   },
+   {
+    "fen": "8/8/3k4/8/4K3/4P3/8/8 b - - 0 1",
+    "moves": [
+     "d6e6"
+    ],
+    "prompt": "Ти си с черните. Застани срещу белия цар и задръж реми.",
+    "hint": "Застани на e6 — точно срещу белия цар на e4.",
+    "ok": "Опозиция! Белият цар не може да мине и партията е реми."
+   }
+  ],
+  "level": 5
+ }
+];
+/*END*/
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const KEY = 'shah-progress-v1';
+const FILES = 'abcdefgh';
+const NAME = {wk:'бял цар',wq:'бяла дама',wr:'бял топ',wb:'бял офицер',wn:'бял кон',wp:'бяла пешка',bk:'черен цар',bq:'черна дама',br:'черен топ',bb:'черен офицер',bn:'черен кон',bp:'черна пешка'};
+const LEVELS = ['Правила', 'Матове', 'Тактика', 'Партия', 'Ендшпил'];
+const ACC = {q:'дамата',r:'топа',b:'офицера',n:'коня',p:'пешката'};
+const THE = {k:'царят',q:'дамата',r:'топът',b:'офицерът',n:'конят',p:'пешката'};
+
+if (typeof Chess !== 'function') {
+  document.body.innerHTML = '<p class="err">Шахматната библиотека не се зареди. Провери интернет връзката и отвори страницата отново.</p>';
+  throw new Error('chess.js missing');
+}
+
+/* ---------- progress state ---------- */
+// done: {lessonId: timestamp}, resetAt: timestamp of the last "clear progress"
+let done = {}, resetAt = 0;
+const ts = v => typeof v === 'number' ? v : (Date.parse(v) || 1);
+try {
+  const raw = JSON.parse(localStorage.getItem(KEY)) || {};
+  if (raw.done) { done = raw.done; resetAt = raw.resetAt || 0; } else done = raw;
+  for (const k in done) done[k] = ts(done[k]);
+} catch (e) {}
+
+// review: {"lessonId:taskIdx": {box, due, at}} — tasks with mistakes or hints, spaced repetition
+let review = {};
+try { const raw = JSON.parse(localStorage.getItem(KEY)) || {}; if (raw.review) review = raw.review; } catch (e) {}
+const DAY = 864e5, GAPS = [0, 1, 3, 7, 14]; // days until next review per box; box 5 = learned
+let st = {view:'list', lesson:0, task:0, rq:null, ri:0, rg:{}};
+let helped = false, flip = false, game = null, sel = null, last = null, step = 0, busy = false, fails = 0, solved = false, timer = null;
+let docRef = null, saving = Promise.resolve();
+
+function mates1(g) { return g.moves({verbose: true}).some(m => { g.move(m); const r = g.in_checkmate(); g.undo(); return r; }); }
+// After our move: does every reply allow a mate in one?
+function forcedMate(g) { const rs = g.moves({verbose: true}); return rs.length > 0 && rs.every(r => { g.move(r); const ok = mates1(g); g.undo(); return ok; }); }
+const piece = p => '<span class="pc ' + p.color + p.type + '"></span>';
+
+function boardHtml(g, live, flip) {
+  const moves = live && sel ? g.moves({square: sel, verbose: true}) : [];
+  const kingChk = live && g.in_check() ? findKing(g, g.turn()) : null;
+  let h = '';
+  for (let i = 0; i < 64; i++) {
+    const r = flip ? (i >> 3) : 7 - (i >> 3), f = flip ? 7 - (i & 7) : (i & 7);
+    const sq = FILES[f] + (r + 1), p = g.get(sq), cls = ['sq'];
+    if ((r + f) % 2 === 0) cls.push('d');
+    if (live) {
+      if (last && last.includes(sq)) cls.push('last');
+      if (sq === sel) cls.push('sel');
+      const mv = moves.find(m => m.to === sq);
+      if (mv) cls.push('tg', mv.captured ? 'cap' : 'x');
+      if (sq === kingChk) cls.push('chk');
+      if (hintSq.includes(sq)) cls.push('hint');
+    }
+    const co = (r === (flip ? 7 : 0) ? '<span class="co f">' + FILES[f] + '</span>' : '') + (f === (flip ? 7 : 0) ? '<span class="co r">' + (r + 1) + '</span>' : '');
+    const inner = (p ? piece(p) : '') + co;
+    h += live
+      ? '<button type="button" data-sq="' + sq + '" aria-label="' + sq + (p ? ', ' + NAME[p.color + p.type] : '') + '" class="' + cls.join(' ') + '">' + inner + '</button>'
+      : '<div class="' + cls.join(' ') + '">' + inner + '</div>';
+  }
+  return h;
+}
+function findKing(g, c) {
+  for (let r = 1; r <= 8; r++) for (const f of FILES) { const p = g.get(f + r); if (p && p.type === 'k' && p.color === c) return f + r; }
+}
+
+/* ---------- Bulgarian voice ---------- */
+// Choice: 'auto' | 'claude' | 'web:<voiceURI>'. Auto prefers a natural Bulgarian browser voice
+// (Edge "Kalina/Borislav Online (Natural)", Google), then the Claude voice, then any Bulgarian voice.
+let tts = null, claudeOk = true, voiceOn = true, vpref = 'auto', gen = 0, bgVoices = [];
+try { voiceOn = localStorage.getItem(KEY + '-voice') !== '0'; vpref = localStorage.getItem(KEY + '-vpref') || 'auto'; } catch (e) {}
+const hasWeb = 'speechSynthesis' in window;
+const LETTER = {a:'а',b:'бе',c:'це',d:'де',e:'е',f:'еф',g:'же',h:'аш'};
+
+function rank(v) { return (/natural|online|neural/i.test(v.name) ? 40 : 0) + (/kalina|borislav/i.test(v.name) ? 20 : 0) + (/google/i.test(v.name) ? 15 : 0) + (v.localService ? 2 : 0); }
+function loadVoices() {
+  if (!hasWeb) return;
+  try { bgVoices = speechSynthesis.getVoices().filter(v => /^bg/i.test(v.lang)).sort((a, b) => rank(b) - rank(a)); } catch (e) { bgVoices = []; }
+  voiceUi();
+}
+function engine() {
+  const claude = tts && claudeOk;
+  if (vpref === 'claude' && claude) return {kind: 'claude'};
+  if (vpref.startsWith('web:')) { const v = bgVoices.find(x => 'web:' + x.voiceURI === vpref); if (v) return {kind: 'web', v}; }
+  const best = bgVoices[0];
+  if (best && rank(best) >= 15) return {kind: 'web', v: best};
+  if (claude) return {kind: 'claude'};
+  if (best) return {kind: 'web', v: best};
+  return null;
+}
+// Squares like "e5" are read the Bulgarian way: "е 5", "де 4", "аш 8".
+function forSpeech(t) {
+  return t.replace(/(^|[^a-zA-Z0-9])([a-h])([1-8])(?![a-zA-Z0-9])/g, (m, p, f, r) => p + LETTER[f] + ' ' + r)
+          .replace(/(^|[^a-zA-Z0-9])([a-h])(?![a-zA-Z0-9])/g, (m, p, f) => p + LETTER[f]);
+}
+function chunks(t) { return (t.match(/[^.!?…]+[.!?…]*["“”„]*\s*/g) || [t]).map(s => s.trim()).filter(Boolean); }
+function vstat(msg) { $('vstat').textContent = msg || ''; }
+
+let curUtt = null; // keeps Chrome from garbage-collecting a playing utterance
+function speakWeb(text, v, g) {
+  if (!hasWeb || !v) return false;
+  const parts = chunks(text);
+  const run = i => {
+    if (g !== gen || i >= parts.length) return;
+    const u = new SpeechSynthesisUtterance(parts[i]);
+    u.voice = v; u.lang = v.lang || 'bg-BG';
+    curUtt = u;
+    u.onend = () => run(i + 1);
+    u.onerror = e => { if (g === gen && !/cancel|interrupt/.test(e.error || '')) vstat('Гласът не успя да прочете текста. Натисни „Чуй отново“ или избери друг глас.'); };
+    speechSynthesis.speak(u);
+  };
+  if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(() => run(0), 60); } else run(0);
+  return true;
+}
+let noVoiceShown = false;
+function say(text) {
+  if (!voiceOn || !text) return;
+  const g = ++gen, spoken = forSpeech(text), e = engine();
+  vstat('');
+  if (!e) { if (!noVoiceShown) { noVoiceShown = true; vstat('Няма наличен български глас на това устройство — текстът е на екрана. Натисни ⓘ, за да видиш как да добавиш глас.'); } return; }
+  if (e.kind === 'web') { try { tts && typeof tts.stop === 'function' && tts.stop(); } catch (x) {} speakWeb(spoken, e.v, g); return; }
+  try { if (hasWeb) speechSynthesis.cancel(); } catch (x) {}
+  tts.speak(spoken, {language: 'bg'}).catch(err => {
+    if (g !== gen) return;
+    const code = err && err.code;
+    if (code === 'not_granted') { claudeOk = false; voiceUi(); }
+    if (code === 'viewer_stopped') return;
+    if (!speakWeb(spoken, bgVoices[0], g)) vstat(code === 'rate_limited' ? 'Гласът е зает за момент. Опитай „Чуй отново“ след малко.' : 'Гласът не проговори. Натисни „Чуй отново“ или избери друг глас.');
+  });
+}
+function hush() {
+  gen++;
+  try { tts && typeof tts.stop === 'function' && tts.stop(); } catch (e) {}
+  try { hasWeb && speechSynthesis.cancel(); } catch (e) {}
+}
+function voiceUi() {
+  const sel = $('vsel'), opts = [['auto', 'Автоматично']];
+  if (tts && claudeOk) opts.push(['claude', 'Гласът на Claude']);
+  bgVoices.forEach(v => opts.push(['web:' + v.voiceURI, v.name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*Bulgarian.*$/i, '')]));
+  sel.innerHTML = opts.map(o => '<option></option>').join('');
+  [...sel.options].forEach((op, i) => { op.value = opts[i][0]; op.textContent = opts[i][1]; });
+  sel.value = opts.some(o => o[0] === vpref) ? vpref : 'auto';
+  const e = engine();
+  $('vnow').textContent = !voiceOn ? 'гласът е изключен' : !e ? 'няма наличен български глас на това устройство' : e.kind === 'claude' ? 'гласът на Claude' : e.v.name;
+  $('voice').textContent = voiceOn ? 'Изключи гласа' : 'Включи гласа';
+  sel.disabled = !voiceOn; $('vtest').disabled = !voiceOn;
+  $('say').classList.toggle('hide', !voiceOn);
+  if (!voiceOn) vstat('');
+}
+if (hasWeb) {
+  loadVoices();
+  try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) {}
+  setTimeout(loadVoices, 300); setTimeout(loadVoices, 1500);
+  // iOS Safari: speech must be unlocked from a user gesture before timed speech works.
+  addEventListener('pointerdown', function unlock() { try { speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch (e) {} removeEventListener('pointerdown', unlock, true); }, true);
+}
+
+/* ---------- progress ---------- */
+function count() { return LESSONS.filter(l => done[l.id]).length; }
+function save() {
+  const payload = {done: Object.assign({}, done), resetAt, review: JSON.parse(JSON.stringify(review))};
+  try { localStorage.setItem(KEY, JSON.stringify(payload)); } catch (e) {}
+  if (docRef) saving = saving.then(() => docRef.set(payload)).catch(() => {});
+}
+
+/* ---------- list view ---------- */
+function renderList() {
+  const n = count(), next = LESSONS.findIndex(l => !done[l.id]);
+  $('prog').textContent = 'Минати: ' + n + ' от ' + LESSONS.length + ' урока';
+  $('progbar').style.width = (100 * n / LESSONS.length) + '%';
+  $('cont').textContent = next < 0 ? 'Всички уроци са минати — повтори първия' : (n ? 'Продължи: ' : 'Започни: ') + LESSONS[next].title;
+  const due = dueKeys(), pend = pending(), now = Date.now();
+  $('rev').classList.toggle('hide', !due.length);
+  $('rev').textContent = 'Преговор: ' + (due.length > 10 ? '10 от ' + due.length + ' задачи' : due.length + (due.length === 1 ? ' задача' : ' задачи'));
+  const soon = pend.length ? Math.min(...pend.map(k => review[k].due)) : 0;
+  $('revnote').textContent = due.length ? 'Преговорът връща задачите, в които е имало грешка или подсказка.' : pend.length ? 'Следващият преговор: ' + when(soon - now) + '.' : '';
+  const shown = LESSONS[next < 0 ? 0 : next];
+  const mg = new Chess(shown.tasks[0].fen);
+  $('mini').innerHTML = '<div class="board">' + boardHtml(mg, false, mg.turn() === 'b') + '</div>';
+  $('cards').innerHTML = LEVELS.map((lv, k) => {
+    const ls = LESSONS.filter(l => l.level === k + 1), dn = ls.filter(l => done[l.id]).length;
+    return '<div class="lvl"><h2>Ниво ' + (k + 1) + ' · ' + lv + '</h2><span>Минати: ' + dn + ' от ' + ls.length + '</span></div><div class="list">' + ls.map(l => { const i = LESSONS.indexOf(l); return '<button class="card" data-i="' + i + '"><span class="n">Урок ' + (i + 1) + ' · ' + l.tasks.length + ' задачи</span><h2>' + l.title + '</h2><p>' + l.short + '</p><span class="st' + (done[l.id] ? ' done' : '') + '">' + (done[l.id] ? '✓ Минат' : i === next ? 'Следващ' : 'Започни') + '</span></button>'; }).join('') + '</div>';
+  }).join('');
+}
+
+/* ---------- review (spaced repetition) ---------- */
+function rkey(li, ti) { return LESSONS[li].id + ':' + ti; }
+// "lessonId:taskIdx" -> {li, ti} or null if the task no longer exists
+function parseKey(k) {
+  const p = String(k).lastIndexOf(':'), id = k.slice(0, p), ti = k.slice(p + 1);
+  const li = LESSONS.findIndex(l => l.id === id);
+  return p > 0 && /^\d+$/.test(ti) && li >= 0 && LESSONS[li].tasks[+ti] ? {li, ti: +ti} : null;
+}
+const pending = () => Object.keys(review).filter(k => review[k] && review[k].box < 5 && parseKey(k));
+function dueKeys() { const now = Date.now(); return pending().filter(k => review[k].due <= now).sort((a, b) => review[a].due - review[b].due); }
+function grade(missed) {
+  if (st.rq) { if (st.rg[st.ri]) return null; st.rg[st.ri] = missed ? 'miss' : 'ok'; } // only the first result per review task counts
+  const k = rkey(st.lesson, st.task), r = review[k], now = Date.now();
+  if (missed) review[k] = {box: 0, due: now + (st.rq ? 10 * 60e3 : 0), at: now};
+  else if (r && st.rq) { const box = Math.min(r.box + 1, 5); review[k] = {box, due: now + GAPS[Math.min(box, 4)] * DAY, at: now}; }
+  else return null;
+  save();
+  return review[k];
+}
+function startReview() {
+  const q = dueKeys().slice(0, 10); if (!q.length) return;
+  st.rq = q; st.ri = 0; st.rg = {}; openReviewItem(true);
+}
+function openReviewItem(speak) {
+  const k = parseKey(st.rq[st.ri]); if (!k) { show('list'); return; }
+  st.lesson = k.li; st.task = k.ti;
+  show('lesson'); loadTask(speak);
+}
+function when(ms) {
+  const h = ms / 36e5;
+  return h < 1 ? 'след няколко минути' : h < 36 ? 'утре' : 'след ' + Math.round(h / 24) + ' дни';
+}
+
+/* ---------- lesson view ---------- */
+const lesson = () => LESSONS[st.lesson];
+const task = () => lesson().tasks[st.task];
+let hintLvl = 0, hintSq = [];
+const OPP = () => flip ? 'Белите' : 'Черните';
+function moveText(m) {
+  if (m.flags.includes('k')) return OPP() + ' направиха къса рокада.';
+  if (m.flags.includes('q')) return OPP() + ' направиха дълга рокада.';
+  return OPP() + ' отговориха: ' + THE[m.piece] + (m.captured ? ' взе ' + ACC[m.captured] + ' на ' : m.piece === 'n' ? ' скочи на ' : ' отиде на ') + m.to + (game.in_check() ? ' — шах!' : '.');
+}
+// A move that solves the current step (for hints)
+function solution() {
+  const t = task(), ms = game.moves({verbose: true});
+  const u0 = t.line ? t.line[step] : t.moves ? t.moves[0] : null;
+  if (u0) return {from: u0.slice(0, 2), to: u0.slice(2, 4)};
+  const okm = fn => ms.find(m => { if (step === 0 && t.wrong && t.wrong[m.from + m.to + (m.promotion || '')]) return false; game.move(m); const r = fn(); game.undo(); return r; });
+  if (t.goal === 'mate' || (t.goal === 'mate2' && step > 0)) return okm(() => game.in_checkmate());
+  if (t.goal === 'mate2') return okm(() => !game.in_checkmate() && forcedMate(game));
+  if (t.goal === 'safe') return okm(() => !game.in_checkmate() && !mates1(game));
+  return ms[0];
+}
+function showHint() {
+  if (solved || busy) return;
+  const s = solution();
+  hintLvl = Math.min(hintLvl + 1, 2);
+  hintSq = !s ? [] : hintLvl === 1 ? [s.from] : [s.from, s.to];
+  if (!helped && !fails) grade(true);
+  helped = true;
+  const msg = hintLvl === 1 ? 'Погледни осветената фигура. Натисни „Подсказка“ още веднъж за повече.' : 'Подсказка: ' + task().hint;
+  feedback(msg); say(msg); draw();
+}
+/* ---------- sound effects (Web Audio, no files) ---------- */
+let sfxOn = true, actx = null;
+try { sfxOn = localStorage.getItem(KEY + '-sfx') !== '0'; } catch (e) {}
+function tone(fs, dur, type, vol) {
+  if (!sfxOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t0 = actx.currentTime;
+    fs.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), s = t0 + i * dur * 0.8;
+      o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(vol, s + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
+      o.connect(g); g.connect(actx.destination); o.start(s); o.stop(s + dur + 0.02);
+    });
+  } catch (e) {}
+}
+const sfx = {move: () => tone([196], 0.09, 'triangle', 0.25), capture: () => tone([330, 165], 0.07, 'square', 0.06), good: () => tone([523, 659, 784], 0.15, 'sine', 0.15), bad: () => tone([220, 160], 0.15, 'sawtooth', 0.05)};
+function later(fn, ms) { clearTimeout(timer); timer = setTimeout(() => { timer = null; fn(); }, ms); }
+function stopTimers() { clearTimeout(timer); timer = null; }
+function closePromo() { $('promo').classList.remove('on'); }
+
+function show(view) {
+  stopTimers(); closePromo();
+  st.view = view;
+  $('list').classList.toggle('hide', view !== 'list');
+  $('lesson').classList.toggle('hide', view !== 'lesson');
+  if (view === 'list') { hush(); st.rq = null; renderList(); }
+  scrollTo(0, 0);
+}
+function openLesson(i, t) { st.rq = null; st.lesson = i; st.task = t || 0; show('lesson'); loadTask(true); }
+function loadTask(speak) {
+  stopTimers(); closePromo();
+  const l = lesson(), t = task();
+  game = new Chess(t.fen); flip = game.turn() === 'b'; sel = null; last = null; step = 0; busy = false; fails = 0; solved = false; hintLvl = 0; hintSq = []; helped = false;
+  const rv = !!st.rq, first = st.task === 0 && !rv;
+  $('side').textContent = flip ? 'Играеш с черните' : '';
+  $('ltitle').textContent = rv ? 'Преговор' : l.title;
+  $('from').textContent = rv ? 'Задача ' + (st.ri + 1) + ' от ' + st.rq.length + ' · от урок „' + l.title + '“' : '';
+  $('from').classList.toggle('hide', !rv);
+  $('intro').textContent = first ? l.intro : '';
+  $('intro').classList.toggle('hide', !first);
+  $('prompt').textContent = t.prompt;
+  $('fb').textContent = ''; $('fb').className = 'fb';
+  $('next').classList.add('hide');
+  const n = rv ? st.rq.length : l.tasks.length, cur = rv ? st.ri : st.task;
+  $('dots').innerHTML = Array.from({length: n}, (_, k) => '<i class="' + (k < cur ? 'ok' : k === cur ? 'on' : '') + '"></i>').join('');
+  $('dots').setAttribute('aria-label', 'Задача ' + (cur + 1) + ' от ' + n);
+  draw();
+  if (speak) say((first ? l.intro + ' ' : '') + t.prompt);
+}
+function draw() {
+  const a = document.activeElement, fsq = a && a.dataset && a.dataset.sq;
+  $('board').innerHTML = boardHtml(game, true, flip);
+  if (fsq) { const b = $('board').querySelector('[data-sq="' + fsq + '"]'); if (b) b.focus(); }
+}
+function animate(from, to) {
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+  const a = $('board').querySelector('[data-sq="' + from + '"]'), b = $('board').querySelector('[data-sq="' + to + '"]');
+  const pc = b && b.querySelector('.pc'); if (!a || !pc) return;
+  const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+  pc.style.zIndex = '5'; // slide above the other pieces
+  pc.style.transition = 'none';
+  pc.style.transform = 'translate(' + (ra.left - rb.left) + 'px,' + (ra.top - rb.top) + 'px)';
+  pc.getBoundingClientRect();
+  pc.style.transition = 'transform .22s ease-out';
+  pc.style.transform = '';
+  pc.addEventListener('transitionend', () => { pc.style.zIndex = ''; }, {once: true});
+}
+// Animates a chess.js move (also the rook in castling); back = true animates an undo
+function animateMove(m, back) {
+  const go = (f, t) => back ? animate(t, f) : animate(f, t), r = m.color === 'w' ? '1' : '8';
+  go(m.from, m.to);
+  if (m.flags.includes('k')) go('h' + r, 'f' + r);
+  if (m.flags.includes('q')) go('a' + r, 'd' + r);
+}
+function feedback(msg, kind) { $('fb').textContent = msg; $('fb').className = 'fb ' + (kind || ''); }
+
+function clickSq(sq) {
+  if (busy || solved) return;
+  let p = game.get(sq);
+  if (sel && p && p.type === 'r' && p.color === game.turn() && game.get(sel).type === 'k') {
+    const c = game.moves({square: sel, verbose: true}).find(m => m.flags.includes(sq[0] === 'h' ? 'k' : 'q'));
+    if (c) sq = c.to;
+  }
+  if (sel) {
+    const ms = game.moves({square: sel, verbose: true}).filter(m => m.to === sq);
+    if (ms.length) { if (ms.some(m => m.promotion)) askPromo(sel, sq); else tryMove(sel, sq); return; }
+  }
+  sel = (p && p.color === game.turn() && sq !== sel) ? sq : null;
+  draw();
+}
+function askPromo(from, to) {
+  const c = game.turn();
+  $('promobtns').innerHTML = ['q', 'r', 'b', 'n'].map(t => '<button type="button" data-p="' + t + '" aria-label="' + NAME[c + t].split(' ')[1] + '">' + piece({color: c, type: t}) + '</button>').join('');
+  $('promo').classList.add('on');
+  $('promobtns').onclick = e => {
+    const b = e.target.closest('[data-p]'); if (!b) return;
+    closePromo(); tryMove(from, to, b.dataset.p);
+  };
+  $('promobtns').querySelector('button').focus();
+}
+
+function tryMove(from, to, promo) {
+  const t = task(), prevLast = last;
+  hush();
+  const played = game.move({from: from, to: to, promotion: promo});
+  last = [from, to]; sel = null; hintSq = []; draw(); animateMove(played);
+  if (played.captured) sfx.capture(); else sfx.move();
+  const uci = from + to + (promo || '');
+  let ok, m2 = false;
+  if (t.goal === 'mate2') { if (step === 0) ok = m2 = !game.in_checkmate() && forcedMate(game); else ok = game.in_checkmate(); }
+  else if (t.goal === 'safe') ok = !game.in_checkmate() && !mates1(game);
+  else if (t.line) ok = uci === t.line[step] || (step === t.line.length - 1 && game.in_checkmate());
+  else if (t.goal === 'mate') ok = game.in_checkmate();
+  else if (t.goal === 'any') ok = true;
+  else ok = t.moves.includes(uci);
+  const wr = step === 0 && t.wrong && t.wrong[uci];
+  if (wr) ok = false;
+
+  if (ok && m2) {
+    step = 2;
+    return reply(() => { const rs = game.moves({verbose: true}); return rs[Math.floor(Math.random() * rs.length)]; }, 'Сега дай мат!');
+  }
+  if (ok && t.line && step + 1 < t.line.length) {
+    const r = t.line[step + 1]; step += 2;
+    return reply(() => ({from: r.slice(0, 2), to: r.slice(2, 4), promotion: r[4]}), 'Сега е твой ред.');
+  }
+  if (ok) return solve();
+
+  fails++;
+  sfx.bad();
+  if (fails === 1 && !helped) grade(true);
+  let msg = wr ||
+    (game.in_stalemate() ? 'Пат! ' + (flip ? 'Белият' : 'Черният') + ' цар няма ходове, но не е в шах. Това е реми — опитай пак.' :
+     t.goal === 'safe' ? 'Внимание — след този ход противникът ти дава мат! Опитай пак.' :
+     t.goal === 'mate2' && step === 0 ? 'След този ход ' + OPP().toLowerCase() + ' имат защита. Търси ход, след който матът не може да се спре.' :
+     (t.goal === 'mate' || t.goal === 'mate2' || t.line) && game.in_check() ? 'Това е шах, но не е мат — царят може да се спаси. Опитай пак.' :
+     'Не е това. Опитай пак.');
+  if (fails === 2) msg += ' Погледни осветената фигура.';
+  if (fails >= 3) msg += ' Подсказка: ' + t.hint;
+  feedback(msg, 'bad'); say(msg);
+  busy = true;
+  later(() => {
+    const undone = game.undo(); last = prevLast; busy = false;
+    if (fails >= 2) { const s = solution(); hintLvl = Math.max(hintLvl, fails >= 3 ? 2 : 1); hintSq = !s ? [] : hintLvl === 1 ? [s.from] : [s.from, s.to]; }
+    draw(); if (undone) animateMove(undone, true);
+  }, 1200);
+}
+function reply(pick, tail) {
+  busy = true; hintLvl = 0;
+  feedback('Добре! ' + OPP() + ' мислят…', 'good');
+  later(() => {
+    const m = game.move(pick());
+    last = [m.from, m.to]; busy = false; draw(); animateMove(m);
+    if (m.captured) sfx.capture(); else sfx.move();
+    const msg = moveText(m) + ' ' + tail;
+    feedback(msg); say(msg);
+  }, 800);
+}
+function solve() {
+  solved = true; sfx.good();
+  const missed = fails > 0 || helped || (!!st.rq && st.rg[st.ri] === 'miss'), g = missed ? null : grade(false);
+  const l = lesson(), lastTask = st.task === l.tasks.length - 1;
+  let msg = task().ok;
+  $('dots').children[st.rq ? st.ri : st.task].className = missed && st.rq ? 'miss' : 'ok';
+  if (st.rq) {
+    const end = st.ri === st.rq.length - 1;
+    const r = review[rkey(st.lesson, st.task)];
+    msg += g ? (g.box >= 5 ? ' Тази задача вече е научена!' : ' Ще я преговорим пак ' + when(g.due - Date.now()) + '.') : missed && r && r.box === 0 ? ' Ще я върнем отново след малко.' : '';
+    if (end) msg += ' Преговорът приключи!';
+    $('next').textContent = end ? 'Към уроците' : 'Следваща задача';
+  } else if (lastTask) {
+    if (!done[l.id]) { done[l.id] = Date.now(); save(); }
+    msg += ' Урокът е минат!';
+    const nx = LESSONS.findIndex(x => !done[x.id]);
+    $('next').textContent = nx < 0 ? 'Всички уроци са минати!' : 'Следващ урок: ' + LESSONS[nx].title;
+  } else $('next').textContent = 'Следваща задача';
+  feedback(msg, 'good'); say(msg);
+  $('next').classList.remove('hide'); $('next').focus();
+}
+function goNext() {
+  if (st.rq) { if (st.ri < st.rq.length - 1) { st.ri++; openReviewItem(); } else show('list'); return; }
+  const l = lesson();
+  if (st.task < l.tasks.length - 1) { st.task++; loadTask(true); return; }
+  const nx = LESSONS.findIndex(x => !done[x.id]);
+  if (nx < 0) show('list'); else openLesson(nx);
+}
+
+/* ---------- events ---------- */
+$('board').addEventListener('click', e => { const b = e.target.closest('[data-sq]'); if (b) clickSq(b.dataset.sq); });
+$('cards').addEventListener('click', e => { const b = e.target.closest('.card'); if (b) openLesson(+b.dataset.i); });
+$('cont').onclick = () => { const nx = LESSONS.findIndex(x => !done[x.id]); openLesson(nx < 0 ? 0 : nx); };
+$('back').onclick = () => show('list');
+$('rev').onclick = startReview;
+$('vtog').onclick = () => {
+  const o = $('vbar').classList.toggle('open');
+  $('vtog').setAttribute('aria-expanded', o); $('vtogi').textContent = o ? '▴' : '▾';
+  if (!o) { $('vhelp').classList.add('hide'); $('vinfo').setAttribute('aria-expanded', 'false'); }
+};
+addEventListener('visibilitychange', () => { if (!document.hidden && st.view === 'list') renderList(); });
+$('next').onclick = goNext;
+$('again').onclick = () => loadTask(false);
+$('hint').onclick = showHint;
+$('sfx').onclick = () => { sfxOn = !sfxOn; try { localStorage.setItem(KEY + '-sfx', sfxOn ? '1' : '0'); } catch (e) {} $('sfx').textContent = 'Звуци: ' + (sfxOn ? 'вкл.' : 'изкл.'); if (sfxOn) sfx.good(); };
+$('sfx').textContent = 'Звуци: ' + (sfxOn ? 'вкл.' : 'изкл.');
+$('say').onclick = () => say(($('intro').textContent ? $('intro').textContent + ' ' : '') + task().prompt);
+$('pcancel').onclick = closePromo;
+$('vinfo').onclick = () => { const open = $('vhelp').classList.toggle('hide') === false; $('vinfo').setAttribute('aria-expanded', open); };
+$('promo').addEventListener('click', e => { if (e.target === $('promo')) closePromo(); });
+$('voice').onclick = () => { voiceOn = !voiceOn; if (!voiceOn) hush(); try { localStorage.setItem(KEY + '-voice', voiceOn ? '1' : '0'); } catch (e) {} voiceUi(); };
+$('vsel').onchange = () => { vpref = $('vsel').value; try { localStorage.setItem(KEY + '-vpref', vpref); } catch (e) {} say('Здравей! Така ще звучат уроците.'); };
+$('vtest').onclick = () => say('Здравей! Аз ще ти чета уроците по шах. Конят отива на e5.');
+let armed = false, armTimer = null;
+$('reset').onclick = () => {
+  clearTimeout(armTimer);
+  if (!armed) { armed = true; $('reset').textContent = 'Наистина ли? Натисни пак'; armTimer = setTimeout(() => { armed = false; $('reset').textContent = 'Изчисти прогреса'; }, 4000); return; }
+  armed = false; $('reset').textContent = 'Изчисти прогреса';
+  done = {}; review = {}; resetAt = Date.now(); save(); renderList();
+};
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if ($('promo').classList.contains('on')) closePromo();
+  else if (st.view === 'lesson') show('list');
+});
+
+function start(d) {
+  voiceUi();
+  const i = d && d.lesson | 0;
+  const rq = d && Array.isArray(d.rq) ? d.rq.filter(k => typeof k === 'string' && parseKey(k)) : [];
+  if (d && d.view === 'lesson' && rq.length) { st.rq = rq; st.ri = Math.max(0, Math.min(d.ri | 0, rq.length - 1)); st.rg = d.rg || {}; openReviewItem(false); }
+  else if (d && d.view === 'lesson' && LESSONS[i]) { st.lesson = i; st.task = Math.max(0, Math.min(d.task | 0, LESSONS[i].tasks.length - 1)); show('lesson'); loadTask(false); }
+  else show('list');
+}
+start({});
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Офлайн режимът не е достъпен.', err));
+}
+</script>
+</body>
+</html>
