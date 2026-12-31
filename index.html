@@ -145,7 +145,7 @@ header{background:var(--band);color:#f6efe6}
 </div>
 <div class="wrap vhelp hide" id="vhelp">
   <p><b>Сега се използва:</b> <span id="vnow">—</span></p>
-  <p id="vrec" class="hide">Уроците са записани предварително с българския глас „Глас БГ“ (модел bgmtts2 на BRAIN++, лиценз MIT). Гласът е създаден с изкуствен интелект. Записите се изтеглят при отваряне на урок и работят и без интернет в инсталираното приложение. Ако предпочиташ гласа на браузъра, избери го от списъка.</p>
+  <p id="vrec" class="hide">Резервен вариант: ако на устройството няма естествено звучащ български глас, „Автоматично“ използва записан глас — „Глас БГ“ (модел bgmtts2 на BRAIN++, лиценз MIT), създаден с изкуствен интелект. Можеш да го избереш и ръчно от списъка. Записите се изтеглят при отваряне на урок и после работят и без интернет.</p>
   <p>Приложението чете уроците с български глас от браузъра или устройството. Някои гласове изискват интернет. „Автоматично“ избира най-естествено звучащия глас, който намери. От списъка можеш да избереш и друг. Ако няма никакъв български глас, текстът остава на екрана.</p>
   <dl>
     <dt>Microsoft Edge (Windows, Mac, Android)</dt><dd>Тук са най-хубавите гласове: Kalina и Borislav (Online Natural). Нужна е интернет връзка.</dd>
@@ -1716,13 +1716,15 @@ function loadVoices() {
   voiceUi();
 }
 function engine(noRec) {
-  if (!noRec && VOICE && (vpref === 'auto' || vpref === 'rec')) return {kind: 'rec'};
+  const rec = !noRec && VOICE;
+  if (rec && vpref === 'rec') return {kind: 'rec'};
   const claude = tts && claudeOk;
   if (vpref === 'claude' && claude) return {kind: 'claude'};
   if (vpref.startsWith('web:')) { const v = bgVoices.find(x => 'web:' + x.voiceURI === vpref); if (v) return {kind: 'web', v}; }
   const best = bgVoices[0];
   if (best && rank(best) >= 15) return {kind: 'web', v: best};
   if (claude) return {kind: 'claude'};
+  if (rec) return {kind: 'rec'}; // backup when the device has no natural Bulgarian voice
   if (best) return {kind: 'web', v: best};
   return null;
 }
@@ -1769,7 +1771,8 @@ function recPlay(parts, g) {
   }), () => false);
 }
 function recPrefetch(id) {
-  if (!VOICE) return;
+  const e = VOICE && voiceOn && engine();
+  if (!e || e.kind !== 'rec') return;
   ['common', 'l-' + id].forEach(n => { const i = VOICE.names.indexOf(n); if (i >= 0) recPack(i).catch(() => {}); });
 }
 
@@ -1832,9 +1835,9 @@ function hush() {
 }
 function voiceUi() {
   const sel = $('vsel'), opts = [['auto', 'Автоматично']];
-  if (VOICE) opts.push(['rec', 'Записан глас (Глас БГ)']);
   if (tts && claudeOk) opts.push(['claude', 'Гласът на Claude']);
   bgVoices.forEach(v => opts.push(['web:' + v.voiceURI, v.name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*Bulgarian.*$/i, '')]));
+  if (VOICE) opts.push(['rec', 'Записан глас (Глас БГ)']);
   sel.innerHTML = opts.map(o => '<option></option>').join('');
   [...sel.options].forEach((op, i) => { op.value = opts[i][0]; op.textContent = opts[i][1]; });
   sel.value = opts.some(o => o[0] === vpref) ? vpref : 'auto';
